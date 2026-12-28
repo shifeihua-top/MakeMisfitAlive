@@ -26,3 +26,7 @@ When online, the app may send device identifiers, settings and activity data thr
 [Report your results](https://github.com/shifeihua-top/MakeMisfitAlive/issues/new) with your tracker, phone, Android version and how far you got through discovery, pairing and sync. Remove device addresses, serial numbers and health data from screenshots.
 
 This is a modified, re-signed version of the original Android app, independent of Misfit and Fossil. This repository distributes documentation and binaries without the full app source. [MIT](LICENSE) covers only original contributions the contributors may license. The original app, trademarks and third-party assets belong to their respective owners.
+
+## Community links
+
+[LINUX DO](https://linux.do/) · Thanks to everyone in the community who shares tips on keeping older devices running.

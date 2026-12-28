@@ -28,3 +28,7 @@
 即使只能搜到、配不上，也请[留一条记录](https://github.com/shifeihua-top/MakeMisfitAlive/issues/new)。写明手环型号、手机型号、Android 版本，以及扫描、配对、同步分别到了哪一步。截图请遮住设备地址、序列号和健康数据。
 
 这是基于原 Misfit Android 应用修改并重新签名的非官方爱好者项目，与 Misfit、Fossil 无隶属关系。仓库提供文档和发行包，未提供完整应用源码。[MIT](LICENSE) 仅适用于贡献者有权授权的原创内容，原应用、商标及第三方资源归各自权利人所有。
+
+## 友情链接
+
+[LINUX DO](https://linux.do/) · 感谢社区里乐于分享经验、一起折腾老设备的佬友们。
