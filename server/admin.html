@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make Misfit Alive · 复活 Misfit 控制台</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a31;--panel2:#17223f;--line:#253358;--text:#e8eeff;--muted:#8fa0c4;--accent:#4f8cff;--accent2:#22d3a6;--danger:#ff5d73;--warn:#ffc857;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1a2b5a 0%,var(--bg) 55%);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+a{color:var(--accent)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:var(--accent);color:#fff;font-weight:600}button:hover{filter:brightness(1.1)}button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}button.danger{background:rgba(255,93,115,.15);color:var(--danger);border:1px solid rgba(255,93,115,.4)}button.small{padding:6px 10px;border-radius:8px;font-size:12px}input,select{background:#0d1428;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;outline:none}input:focus,select:focus{border-color:var(--accent)}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}.login-card{width:min(420px,100%);background:linear-gradient(180deg,rgba(23,34,63,.95),rgba(18,26,49,.95));border:1px solid var(--line);border-radius:20px;padding:34px;box-shadow:0 30px 80px rgba(0,0,0,.45)}.logo{display:flex;align-items:center;gap:12px;margin-bottom:8px}.logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;font-size:20px;color:#07101f}.login-card h1{font-size:22px;margin:0}.login-card p{color:var(--muted);margin:6px 0 24px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.field label{font-size:12px;color:var(--muted);letter-spacing:.04em}.login-card button{width:100%;margin-top:6px;padding:12px}.err{color:var(--danger);font-size:12px;min-height:18px;margin-top:8px}
+#app{display:none;max-width:1440px;margin:0 auto;padding:22px 24px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.brand h1{font-size:19px;margin:0}.brand small{color:var(--muted)}.top-actions{display:flex;align-items:center;gap:10px}.pill{padding:5px 10px;border-radius:999px;background:rgba(34,211,166,.12);color:var(--accent2);font-size:12px;border:1px solid rgba(34,211,166,.25)}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:18px}.card{background:linear-gradient(180deg,rgba(23,34,63,.9),rgba(18,26,49,.9));border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}.card .k{color:var(--muted);font-size:12px;letter-spacing:.03em}.card .v{font-size:28px;font-weight:750;margin-top:4px;font-variant-numeric:tabular-nums}.card .sub{font-size:12px;color:var(--muted);margin-top:2px}.card.good .v{color:var(--accent2)}.card.warn .v{color:var(--warn)}.card.bad .v{color:var(--danger)}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}.panel{background:rgba(18,26,49,.9);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.panel-h{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-h h2{font-size:15px;margin:0}.panel-b{padding:16px 18px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-row.one{grid-template-columns:1fr}.field.compact{margin-bottom:10px}.field.compact input,.field.compact select{width:100%}.hint{color:var(--muted);font-size:12px;margin:2px 0 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{padding:7px 12px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--muted);font-size:12px}.tab.active{background:rgba(79,140,255,.16);color:#cfe0ff;border-color:rgba(79,140,255,.55)}
+.table-wrap{overflow:auto;max-height:540px}.table-wrap.short{max-height:300px}table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(37,51,88,.65);white-space:nowrap}th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#121a31;z-index:1}tr:hover td{background:rgba(79,140,255,.05)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#b9d2ff}.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:650}.b-unused{background:rgba(34,211,166,.12);color:var(--accent2)}.b-bound{background:rgba(79,140,255,.16);color:#8fb8ff}.b-revoked{background:rgba(255,93,115,.14);color:var(--danger)}.b-active{background:rgba(34,211,166,.12);color:var(--accent2)}.muted{color:var(--muted)}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.empty{padding:28px;text-align:center;color:var(--muted)}
+.gen-result{margin-top:12px;background:#0d1428;border:1px dashed var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;white-space:pre-wrap;max-height:180px;overflow:auto;color:#b9d2ff}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar input{min-width:220px}.toolbar select{min-width:120px}.stats-strip{display:flex;gap:16px;color:var(--muted);font-size:12px;margin-bottom:10px}.toast{position:fixed;right:20px;bottom:20px;background:#17223f;border:1px solid var(--line);padding:12px 16px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.4);display:none;max-width:420px;z-index:50}.toast.show{display:block}.toast.err{border-color:rgba(255,93,115,.5);color:#ffc0c9}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:640px){.cards{grid-template-columns:repeat(2,1fr)}#app{padding:14px}.topbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="login-card">
+    <div class="logo"><div class="logo-mark">M</div><div><h1>Make Misfit Alive</h1><div class="muted">复活 Misfit · 设备激活码与社区后台</div></div></div>
+    <p>让每一块 Misfit 手环重新焕发新生。生成一次性激活码，追踪硬件绑定、运动数据与社区动态。</p>
+    <div class="field"><label>管理员账号</label><input id="loginUser" autocomplete="username" value="admin"></div>
+    <div class="field"><label>管理员密码</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="MISFIT_ADMIN_PASSWORD"></div>
+    <button id="loginBtn">登录后台</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="topbar">
+    <div class="brand"><div class="logo-mark">M</div><div><h1>Make Misfit Alive 控制台</h1><small>复活 Misfit · 一次性激活码 · 硬件绑定 · 手环数据回传</small></div></div>
+    <div class="top-actions"><span class="pill" id="adminName">admin</span><button class="ghost small" id="refreshBtn">刷新</button><button class="ghost small" id="logoutBtn">退出</button></div>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="grid">
+    <div>
+      <div class="panel" style="margin-bottom:18px">
+        <div class="panel-h"><h2>生成激活码</h2><span class="muted">一码一绑</span></div>
+        <div class="panel-b">
+          <div class="form-row">
+            <div class="field compact"><label>数量 (1-500)</label><input id="genCount" type="number" min="1" max="500" value="10"></div>
+            <div class="field compact"><label>批次号</label><input id="genBatch" placeholder="自动生成"></div>
+          </div>
+          <div class="form-row">
+            <div class="field compact"><label>SKU / 型号</label><input id="genSku" placeholder="MISFIT-BAND"></div>
+            <div class="field compact"><label>有效期至（可选）</label><input id="genExpires" type="datetime-local"></div>
+          </div>
+          <div class="form-row one">
+            <div class="field compact"><label>预绑定手环序列号（可选）</label><input id="genBand" placeholder="留空则首次配对时绑定"></div>
+          </div>
+          <div class="field compact"><label>备注</label><input id="genNote" placeholder="渠道 / 订单 / 生产批次"></div>
+          <div class="hint">激活码在首次成功激活时原子占用；同一手机重装可用同一激活码恢复令牌，其他硬件请求会被拒绝。首个配对的手环序列号会写回该激活码。</div>
+          <button id="genBtn" style="width:100%">生成并入库</button>
+          <div class="gen-result" id="genResult" style="display:none"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><h2>最近激活记录</h2><span class="muted" id="activationCount"></span></div>
+        <div class="table-wrap short"><table><thead><tr><th>激活码</th><th>硬件ID</th><th>手环</th><th>状态</th><th>时间</th></tr></thead><tbody id="activationBody"></tbody></table></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel" style="margin-bottom:18px">
+        <div class="panel-h"><h2>激活码库存</h2><div class="toolbar"><select id="filterStatus"><option value="">全部状态</option><option value="unused">未使用</option><option value="bound">已绑定</option><option value="revoked">已撤销</option></select><input id="codeSearch" placeholder="搜索激活码 / 硬件ID / 手环序列号"><button class="ghost small" id="searchCodesBtn">查询</button><button class="ghost small" id="exportBtn">导出 CSV</button></div></div>
+        <div class="panel-b" style="padding-bottom:0"><div class="stats-strip"><span id="codeTotal">共 0 条</span><span>·</span><span>点击「撤销」会立即使对应 App 令牌失效</span></div></div>
+        <div class="table-wrap"><table><thead><tr><th>激活码</th><th>状态</th><th>批次/SKU</th><th>绑定硬件ID</th><th>手环序列号</th><th>设备型号</th><th>使用/上限</th><th>绑定时间</th><th>操作</th></tr></thead><tbody id="codeBody"></tbody></table></div>
+      </div>
+
+      <div class="panel" style="margin-bottom:18px">
+        <div class="panel-h"><h2>已绑定设备</h2><div class="toolbar"><input id="deviceSearch" placeholder="硬件ID / 手环序列号 / 别名"><button class="ghost small" id="searchDevicesBtn">查询</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>硬件ID</th><th>手环序列号</th><th>型号</th><th>别名</th><th>电量</th><th>固件</th><th>闹钟</th><th>最后同步</th><th>激活码</th></tr></thead><tbody id="deviceBody"></tbody></table></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><h2>最近数据回传</h2><span class="muted">同步记录</span></div>
+        <div class="table-wrap short"><table><thead><tr><th>ID</th><th>硬件ID</th><th>手环</th><th>类型</th><th>来源</th><th>日期</th><th>步数</th><th>睡眠(s)</th><th>回传时间</th></tr></thead><tbody id="recordBody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let token = localStorage.getItem('misfit_admin_token') || '';
+let overview = null;
+function toast(msg, isErr=false){ const t=$('toast'); t.textContent=msg; t.className='toast show'+(isErr?' err':''); clearTimeout(t._h); t._h=setTimeout(()=>t.className='toast', 3200); }
+async function api(path, opts={}){
+  const headers = Object.assign({'Content-Type':'application/json'}, opts.headers||{});
+  if(token) headers['X-Admin-Token'] = token;
+  const res = await fetch(path, Object.assign({}, opts, {headers}));
+  let data = null; try{ data = await res.json(); }catch(e){ data = {ok:false,message:'HTTP '+res.status}; }
+  if(res.status===401 && path.indexOf('/login')<0){ logout(); throw new Error(data.message||'登录已过期'); }
+  if(!res.ok || data.ok===false){ throw new Error(data.message || ('HTTP '+res.status)); }
+  return data;
+}
+function fmtTime(ts){ if(!ts) return '-'; const d=new Date(ts*1000); return d.toLocaleString('zh-CN',{hour12:false}); }
+function badge(s){ const m={unused:'未使用',bound:'已绑定',revoked:'已撤销',active:'有效'}; return `<span class="badge b-${s||'unused'}">${m[s]||s||'-'}</span>`; }
+function esc(v){ return String(v??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+async function login(){
+  $('loginErr').textContent='';
+  try{
+    const data = await api('/api/admin/login',{method:'POST',body:JSON.stringify({username:$('loginUser').value.trim(),password:$('loginPass').value})});
+    token=data.token; localStorage.setItem('misfit_admin_token',token);
+    $('adminName').textContent=data.username;
+    showApp(); await loadAll();
+  }catch(e){ $('loginErr').textContent=e.message; }
+}
+function logout(){ token=''; localStorage.removeItem('misfit_admin_token'); $('app').style.display='none'; $('login').style.display='flex'; }
+function showApp(){ $('login').style.display='none'; $('app').style.display='block'; }
+function renderCards(o){
+  const cards=[
+    ['激活码总数',o.codes.total,'',''],
+    ['未使用',o.codes.unused,'可发放','good'],
+    ['已绑定',o.codes.bound,'已激活到硬件',''],
+    ['已撤销',o.codes.revoked,'令牌已失效','bad'],
+    ['绑定设备',o.devices,'手环序列号',''],
+    ['数据记录',o.records,'24h 同步 '+o.syncs_24h+' 次','']
+  ];
+  $('cards').innerHTML = cards.map(c=>`<div class="card ${c[3]}"><div class="k">${c[0]}</div><div class="v">${c[1]}</div><div class="sub">${c[2]}</div></div>`).join('');
+}
+async function loadOverview(){
+  overview = await api('/api/admin/overview');
+  renderCards(overview);
+  $('activationCount').textContent = overview.activations.total + ' 条';
+}
+async function loadCodes(){
+  const q = encodeURIComponent($('codeSearch').value.trim());
+  const st = encodeURIComponent($('filterStatus').value);
+  const data = await api(`/api/admin/codes?limit=200&q=${q}&status=${st}`);
+  $('codeTotal').textContent = `共 ${data.total} 条`;
+  if(!data.codes.length){ $('codeBody').innerHTML='<tr><td colspan="9" class="empty">暂无激活码</td></tr>'; return; }
+  $('codeBody').innerHTML = data.codes.map(c=>{
+    const canRevoke = c.status!=='revoked';
+    return `<tr><td><code>${esc(c.code)}</code></td><td>${badge(c.status)}</td><td>${esc(c.batch_no||'-')}<br><span class="muted">${esc(c.sku||'')}</span></td><td class="mono">${esc(c.bound_hardware_id||'-')}</td><td class="mono">${esc(c.bound_band_serial||'-')}</td><td>${esc(c.bound_device_model||'-')}</td><td>${c.used_count}/${c.max_uses}</td><td>${fmtTime(c.bound_at)}</td><td>${canRevoke?`<button class="danger small" onclick="revokeCode('${esc(c.code)}')">撤销</button>`:'<span class="muted">-</span>'}</td></tr>`;
+  }).join('');
+}
+async function loadActivations(){
+  const data = await api('/api/admin/activations?limit=50');
+  if(!data.activations.length){ $('activationBody').innerHTML='<tr><td colspan="5" class="empty">暂无激活记录</td></tr>'; return; }
+  $('activationBody').innerHTML = data.activations.map(a=>`<tr><td><code>${esc(a.code)}</code></td><td class="mono">${esc(a.hardware_id)}</td><td class="mono">${esc(a.band_serial||'-')}</td><td>${badge(a.status)}</td><td>${fmtTime(a.created_at)}</td></tr>`).join('');
+}
+async function loadDevices(){
+  const q=encodeURIComponent($('deviceSearch').value.trim());
+  const data=await api(`/api/admin/devices?limit=200&q=${q}`);
+  if(!data.devices.length){ $('deviceBody').innerHTML='<tr><td colspan="9" class="empty">暂无设备</td></tr>'; return; }
+  $('deviceBody').innerHTML=data.devices.map(d=>`<tr><td class="mono">${esc(d.hardware_id)}</td><td class="mono">${esc(d.band_serial)}</td><td>${esc(d.device_model||'-')}</td><td>${esc(d.alias||'-')}</td><td>${d.battery==null?'-':esc(d.battery)}</td><td>${esc(d.firmware||'-')}</td><td>${esc(d.alarm_count??0)}</td><td>${fmtTime(d.last_sync_at)}</td><td><code>${esc(d.activation_code||'-')}</code></td></tr>`).join('');
+}
+async function loadRecords(){
+  const data=await api('/api/admin/records?limit=50');
+  if(!data.records.length){ $('recordBody').innerHTML='<tr><td colspan="9" class="empty">暂无数据回传</td></tr>'; return; }
+  $('recordBody').innerHTML=data.records.map(r=>`<tr><td>${r.id}</td><td class="mono">${esc(r.hardware_id)}</td><td class="mono">${esc(r.band_serial||'-')}</td><td>${esc(r.record_type)}</td><td class="mono">${esc(r.source_url||'-')}</td><td>${esc(r.record_date||'-')}</td><td>${r.steps}</td><td>${r.sleep_secs}</td><td>${fmtTime(r.created_at)}</td></tr>`).join('');
+}
+async function loadAll(){ await Promise.all([loadOverview(),loadCodes(),loadActivations(),loadDevices(),loadRecords()]); }
+async function generate(){
+  const btn=$('genBtn'); btn.disabled=true; btn.textContent='生成中...';
+  try{
+    const body={count:parseInt($('genCount').value||'1',10),batch_no:$('genBatch').value.trim()||undefined,sku:$('genSku').value.trim()||undefined,note:$('genNote').value.trim()||undefined,band_serial:$('genBand').value.trim()||undefined};
+    if($('genExpires').value){ const t=new Date($('genExpires').value); if(!isNaN(t)) body.expires_at=Math.floor(t.getTime()/1000); }
+    const data=await api('/api/admin/codes/generate',{method:'POST',body:JSON.stringify(body)});
+    const box=$('genResult'); box.style.display='block'; box.textContent=data.codes.map(c=>c.code).join('\n');
+    toast(`已生成 ${data.count} 个激活码，批次 ${data.batch_no}`);
+    await loadAll();
+  }catch(e){ toast(e.message,true); } finally { btn.disabled=false; btn.textContent='生成并入库'; }
+}
+async function revokeCode(code){
+  if(!confirm('确定撤销 '+code+'？撤销后绑定该码的 App 会立即失去服务端令牌。')) return;
+  try{ await api('/api/admin/codes/'+encodeURIComponent(code)+'/revoke',{method:'POST'}); toast('已撤销 '+code); await loadAll(); }catch(e){ toast(e.message,true); }
+}
+async function exportCsv(){
+  try{
+    const res=await fetch('/api/admin/export/codes.csv',{headers:{'X-Admin-Token':token}});
+    if(!res.ok) throw new Error('导出失败 HTTP '+res.status);
+    const blob=await res.blob(); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='activation_codes.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }catch(e){ toast(e.message,true); }
+}
+$('loginBtn').onclick=login; $('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+$('logoutBtn').onclick=async()=>{ try{await api('/api/admin/logout',{method:'POST'});}catch(e){} logout(); };
+$('refreshBtn').onclick=()=>loadAll().catch(e=>toast(e.message,true));
+$('genBtn').onclick=generate; $('exportBtn').onclick=exportCsv;
+$('searchCodesBtn').onclick=()=>loadCodes().catch(e=>toast(e.message,true));
+$('filterStatus').onchange=()=>loadCodes().catch(e=>toast(e.message,true));
+$('codeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')loadCodes().catch(err=>toast(err.message,true));});
+$('searchDevicesBtn').onclick=()=>loadDevices().catch(e=>toast(e.message,true));
+$('deviceSearch').addEventListener('keydown',e=>{if(e.key==='Enter')loadDevices().catch(err=>toast(err.message,true));});
+if(token){ api('/api/admin/overview').then(o=>{ showApp(); $('adminName').textContent='admin'; return loadAll(); }).catch(()=>logout()); }
+</script>
+</body>
+</html>

@@ -10,6 +10,12 @@ This free, unofficial Android modification lets you pair over Bluetooth without 
 
 **Tested setup on record** — Shine 2 with a Huawei VOG-AL00 running Android 10. Reports for the original Shine, Ray, Flash and Phase are welcome. Android only.
 
+## Source code
+
+The [Python server, admin UI and tests](server/) run independently. The [Android extension](android/) includes local data handling, alarms, community UI and bilingual resources. See [build instructions](BUILD.md).
+
+Community networking is disabled by default in this source edition. It excludes the original host app, ownership override and signing material. It cannot reproduce the historical APK below, which includes community service configuration.
+
 ## Your first sync
 
 1. Under [Release assets](https://github.com/shifeihua-top/MakeMisfitAlive/releases/latest), download **MakeMisfitAlive-public.apk** (2.20.1, build 215, 86 MiB). The manifest specifies Android 4.4 or later. Check the [SHA-256 digest](SHA256SUMS).
@@ -25,7 +31,7 @@ When online, the app may send device identifiers, settings and activity data thr
 
 [Report your results](https://github.com/shifeihua-top/MakeMisfitAlive/issues/new) with your tracker, phone, Android version and how far you got through discovery, pairing and sync. Remove device addresses, serial numbers and health data from screenshots.
 
-This is a modified, re-signed version of the original Android app, independent of Misfit and Fossil. This repository distributes documentation and binaries without the full app source. [MIT](LICENSE) covers only original contributions the contributors may license. The original app, trademarks and third-party assets belong to their respective owners.
+This is a modified, re-signed version of the original Android app, independent of Misfit and Fossil. [MIT](LICENSE) covers only original contributions the contributors may license. The original app, trademarks and third-party assets belong to their respective owners.
 
 ## Community links
 

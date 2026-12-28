@@ -7,3 +7,26 @@ server/*.log
 /apk/
 /screenshots/feed.png
 /screenshots/leaderboard.png
+
+# Local credentials, exports, and build outputs
+.env*
+*.db*
+*.sqlite*
+*.log
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.apk
+*.dex
+*.class
+*.aab
+*.idsig
+*.csv
+*.zip
+*.bak
+local.properties
+server/data/
+android/build/
+.DS_Store
